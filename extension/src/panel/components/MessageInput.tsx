@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { browserAPI } from '../../adapters';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { addMessage, setLoading, setError, setPendingAction } from '../../store/chatSlice';
-import { Message } from '../../shared/types';
+import { Message, ChromeMessageResponse, PageContext, ChatResponse } from '../../shared/types';
 
 const MessageInput: React.FC = () => {
   const [input, setInput] = useState('');
@@ -39,7 +39,7 @@ const MessageInput: React.FC = () => {
 
     try {
       // Get page context first
-      const contextResponse = await browserAPI.runtime.sendMessage({
+      const contextResponse = await browserAPI.runtime.sendMessage<ChromeMessageResponse<PageContext>>({
         type: 'GET_PAGE_CONTEXT',
       });
 
@@ -54,7 +54,7 @@ const MessageInput: React.FC = () => {
       }));
 
       // Send chat message
-      const chatResponse = await browserAPI.runtime.sendMessage({
+      const chatResponse = await browserAPI.runtime.sendMessage<ChromeMessageResponse<ChatResponse>>({
         type: 'CHAT_MESSAGE',
         payload: {
           message: trimmedInput,
@@ -71,15 +71,15 @@ const MessageInput: React.FC = () => {
       const assistantMessage: Message = {
         id: crypto.randomUUID(),
         role: 'assistant',
-        content: chatResponse.data.message,
+        content: chatResponse.data!.message,
         timestamp: Date.now(),
-        pendingAction: chatResponse.data.actionPlan,
+        pendingAction: chatResponse.data!.actionPlan,
       };
       dispatch(addMessage(assistantMessage));
 
       // Set pending action if present
-      if (chatResponse.data.actionPlan) {
-        dispatch(setPendingAction(chatResponse.data.actionPlan));
+      if (chatResponse.data!.actionPlan) {
+        dispatch(setPendingAction(chatResponse.data!.actionPlan));
       }
     } catch (err) {
       dispatch(

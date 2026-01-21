@@ -8,9 +8,12 @@
  * Chrome uses `chrome.*` (callback-based, but also supports promises in MV3)
  */
 
+// Extend globalThis to include browser types
+declare const browser: typeof chrome | undefined;
+
 // Detect which browser API is available
-const isFirefox = typeof globalThis.browser !== 'undefined';
-const api = isFirefox ? globalThis.browser : globalThis.chrome;
+const isFirefox = typeof browser !== 'undefined';
+const api = isFirefox ? browser! : chrome;
 
 /**
  * Promisify a Chrome callback-based API call

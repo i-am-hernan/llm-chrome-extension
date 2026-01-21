@@ -221,7 +221,7 @@ function generateSelector(element: HTMLElement): string {
   let current: HTMLElement | null = element;
 
   while (current && current !== document.body) {
-    const parent = current.parentElement;
+    const parent: HTMLElement | null = current.parentElement;
     if (!parent) break;
 
     const siblings = Array.from(parent.children);

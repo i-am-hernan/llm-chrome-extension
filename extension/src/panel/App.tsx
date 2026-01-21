@@ -3,6 +3,7 @@ import { browserAPI } from '../adapters';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { setFeatureFlags, setFeaturesError } from '../store/featuresSlice';
 import { clearChat } from '../store/chatSlice';
+import { ChromeMessageResponse, FeatureFlags } from '../shared/types';
 import Header from './components/Header';
 import ChatContainer from './components/ChatContainer';
 import MessageInput from './components/MessageInput';
@@ -20,7 +21,7 @@ const App: React.FC = () => {
 
   const fetchFeatureFlags = async () => {
     try {
-      const response = await browserAPI.runtime.sendMessage({
+      const response = await browserAPI.runtime.sendMessage<ChromeMessageResponse<FeatureFlags>>({
         type: 'GET_FEATURE_FLAGS',
       });
 
