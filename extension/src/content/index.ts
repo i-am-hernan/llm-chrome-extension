@@ -1,3 +1,4 @@
+import { browserAPI } from '../adapters';
 import {
   ChromeMessage,
   PageContext,
@@ -9,13 +10,14 @@ import {
 } from '../shared/types';
 
 // Listen for messages from background script
-chrome.runtime.onMessage.addListener(
+browserAPI.runtime.onMessage.addListener(
   (
-    message: ChromeMessage,
+    message: unknown,
     sender: chrome.runtime.MessageSender,
     sendResponse: (response: unknown) => void
   ) => {
-    handleMessage(message)
+    const chromeMessage = message as ChromeMessage;
+    handleMessage(chromeMessage)
       .then(sendResponse)
       .catch((error) => {
         sendResponse({
@@ -312,4 +314,4 @@ async function executeAction(action: BrowserAction): Promise<ActionResult> {
 }
 
 // Log when content script loads
-console.log('LLM Browser Assistant content script loaded');
+console.log(`LLM Browser Assistant content script loaded (${browserAPI.isFirefox ? 'Firefox' : 'Chrome'})`);

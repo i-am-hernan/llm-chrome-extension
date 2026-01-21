@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { browserAPI } from '../../adapters';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { addMessage, setLoading, setError, setPendingAction } from '../../store/chatSlice';
 import { Message } from '../../shared/types';
@@ -38,7 +39,7 @@ const MessageInput: React.FC = () => {
 
     try {
       // Get page context first
-      const contextResponse = await chrome.runtime.sendMessage({
+      const contextResponse = await browserAPI.runtime.sendMessage({
         type: 'GET_PAGE_CONTEXT',
       });
 
@@ -53,7 +54,7 @@ const MessageInput: React.FC = () => {
       }));
 
       // Send chat message
-      const chatResponse = await chrome.runtime.sendMessage({
+      const chatResponse = await browserAPI.runtime.sendMessage({
         type: 'CHAT_MESSAGE',
         payload: {
           message: trimmedInput,

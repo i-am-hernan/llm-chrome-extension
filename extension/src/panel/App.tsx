@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { browserAPI } from '../adapters';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { setFeatureFlags, setFeaturesError } from '../store/featuresSlice';
 import { clearChat } from '../store/chatSlice';
@@ -19,7 +20,7 @@ const App: React.FC = () => {
 
   const fetchFeatureFlags = async () => {
     try {
-      const response = await chrome.runtime.sendMessage({
+      const response = await browserAPI.runtime.sendMessage({
         type: 'GET_FEATURE_FLAGS',
       });
 

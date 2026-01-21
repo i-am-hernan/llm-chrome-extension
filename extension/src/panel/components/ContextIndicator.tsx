@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { browserAPI } from '../../adapters';
 
 const ContextIndicator: React.FC = () => {
   const [currentUrl, setCurrentUrl] = useState<string>('');
@@ -12,18 +13,19 @@ const ContextIndicator: React.FC = () => {
       updateCurrentUrl();
     };
 
-    chrome.tabs.onActivated.addListener(handleTabActivated);
-    chrome.tabs.onUpdated.addListener(handleTabActivated);
+    browserAPI.tabs.onActivated.addListener(handleTabActivated);
+    browserAPI.tabs.onUpdated.addListener(handleTabActivated);
 
     return () => {
-      chrome.tabs.onActivated.removeListener(handleTabActivated);
-      chrome.tabs.onUpdated.removeListener(handleTabActivated);
+      browserAPI.tabs.onActivated.removeListener(handleTabActivated);
+      browserAPI.tabs.onUpdated.removeListener(handleTabActivated);
     };
   }, []);
 
   const updateCurrentUrl = async () => {
     try {
-      const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+      const tabs = await browserAPI.tabs.query({ active: true, currentWindow: true });
+      const tab = tabs[0];
       if (tab?.url) {
         setCurrentUrl(tab.url);
       }

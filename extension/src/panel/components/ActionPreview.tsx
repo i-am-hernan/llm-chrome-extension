@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { browserAPI } from '../../adapters';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { addMessage, setError, setPendingAction } from '../../store/chatSlice';
 import { ActionPlan, BrowserAction } from '../../shared/types';
@@ -23,7 +24,7 @@ const ActionPreview: React.FC<ActionPreviewProps> = ({ actionPlan }) => {
 
     try {
       for (const action of actionPlan.actions) {
-        const response = await chrome.runtime.sendMessage({
+        const response = await browserAPI.runtime.sendMessage({
           type: 'EXECUTE_ACTION',
           payload: action,
         });

@@ -1,3 +1,4 @@
+import { browserAPI } from '../adapters';
 import {
   ChromeMessage,
   ChromeMessageResponse,
@@ -11,17 +12,21 @@ import {
 
 const API_BASE_URL = 'http://localhost:8000';
 
-// Open side panel when extension icon is clicked
-chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true });
+// Open side panel when extension icon is clicked (Chrome only)
+// Firefox uses sidebar_action in manifest which handles this automatically
+if (browserAPI.sidePanel) {
+  browserAPI.sidePanel.setPanelBehavior({ openPanelOnActionClick: true });
+}
 
-// Listen for messages from side panel and content scripts
-chrome.runtime.onMessage.addListener(
+// Listen for messages from panel and content scripts
+browserAPI.runtime.onMessage.addListener(
   (
-    message: ChromeMessage,
+    message: unknown,
     sender: chrome.runtime.MessageSender,
     sendResponse: (response: ChromeMessageResponse) => void
   ) => {
-    handleMessage(message, sender)
+    const chromeMessage = message as ChromeMessage;
+    handleMessage(chromeMessage, sender)
       .then(sendResponse)
       .catch((error) => {
         sendResponse({
@@ -59,17 +64,18 @@ async function handleMessage(
 
 async function handleGetPageContext(): Promise<ChromeMessageResponse<PageContext>> {
   try {
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    const tabs = await browserAPI.tabs.query({ active: true, currentWindow: true });
+    const tab = tabs[0];
 
     if (!tab?.id) {
       return { success: false, error: 'No active tab found' };
     }
 
-    const response = await chrome.tabs.sendMessage(tab.id, {
+    const response = await browserAPI.tabs.sendMessage(tab.id, {
       type: 'GET_PAGE_CONTEXT',
     });
 
-    return { success: true, data: response };
+    return { success: true, data: response as PageContext };
   } catch (error) {
     return {
       success: false,
@@ -113,18 +119,19 @@ async function handleExecuteAction(
   action: BrowserAction
 ): Promise<ChromeMessageResponse<ActionResult>> {
   try {
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    const tabs = await browserAPI.tabs.query({ active: true, currentWindow: true });
+    const tab = tabs[0];
 
     if (!tab?.id) {
       return { success: false, error: 'No active tab found' };
     }
 
-    const response = await chrome.tabs.sendMessage(tab.id, {
+    const response = await browserAPI.tabs.sendMessage(tab.id, {
       type: 'EXECUTE_ACTION',
       payload: action,
     });
 
-    return { success: true, data: response };
+    return { success: true, data: response as ActionResult };
   } catch (error) {
     return {
       success: false,
@@ -158,4 +165,4 @@ async function handleGetFeatureFlags(): Promise<ChromeMessageResponse<FeatureFla
 }
 
 // Log when background script loads
-console.log('LLM Browser Assistant background script loaded');
+console.log(`LLM Browser Assistant background script loaded (${browserAPI.isFirefox ? 'Firefox' : 'Chrome'})`);

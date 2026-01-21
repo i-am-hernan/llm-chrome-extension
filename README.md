@@ -1,22 +1,23 @@
 # LLM Browser Assistant
 
-A Chrome extension that provides an AI-powered chat interface with browser context awareness and optional browser control capabilities.
+A browser extension that provides an AI-powered chat interface with browser context awareness and optional browser control capabilities. Supports both **Chrome** and **Firefox**.
 
 ## Features
 
-- **Chat Interface**: Side panel chat UI for interacting with an LLM
+- **Chat Interface**: Sidebar/side panel chat UI for interacting with an LLM
 - **Browser Context**: Automatically extracts page content, forms, buttons, and links
 - **Browser Actions**: (Feature flagged) Execute actions like clicking, typing, and navigating
 - **Action Confirmation**: All browser actions require explicit user approval
+- **Cross-Browser**: Works on both Chrome (MV3) and Firefox (MV2)
 
 ## Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                     Chrome Extension                             │
+│                Browser Extension (Chrome/Firefox)                │
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────────┐  │
-│  │  Side Panel │  │  Content    │  │   Background Service    │  │
-│  │  (React UI) │  │   Script    │  │       Worker            │  │
+│  │   Sidebar   │  │  Content    │  │      Background         │  │
+│  │  (React UI) │  │   Script    │  │       Script            │  │
 │  └─────────────┘  └─────────────┘  └───────────┬─────────────┘  │
 └──────────────────────────────────────────────────┼───────────────┘
                                                    │ HTTP
@@ -33,20 +34,22 @@ A Chrome extension that provides an AI-powered chat interface with browser conte
 
 ```
 llm-chrome-extension/
-├── extension/                    # Chrome extension
+├── extension/
 │   ├── src/
-│   │   ├── background/          # Service worker
+│   │   ├── adapters/            # Browser API abstraction layer
+│   │   ├── background/          # Background script
 │   │   ├── content/             # Content script (DOM access)
-│   │   ├── sidepanel/           # React UI
+│   │   ├── panel/               # React UI (sidebar/side panel)
 │   │   ├── store/               # Redux store
 │   │   └── shared/              # Shared types
-│   ├── public/
-│   │   └── manifest.json
+│   ├── manifests/
+│   │   ├── chrome/              # Chrome manifest (MV3)
+│   │   └── firefox/             # Firefox manifest (MV2)
 │   ├── package.json
 │   ├── tsconfig.json
 │   └── webpack.config.js
 │
-├── backend/                      # FastAPI backend
+├── backend/
 │   ├── app/
 │   │   ├── api/routes/          # API endpoints
 │   │   ├── models/              # Pydantic models
@@ -102,16 +105,63 @@ llm-chrome-extension/
    npm install
    ```
 
-3. Build the extension:
+3. Build for your target browser:
    ```bash
+   # Build for both browsers
    npm run build
+
+   # Build for Chrome only
+   npm run build:chrome
+
+   # Build for Firefox only
+   npm run build:firefox
+
+   # Package Firefox extension as .xpi
+   npm run package:firefox
    ```
 
-4. Load in Chrome:
+4. Load the extension:
+
+   **Chrome:**
    - Open `chrome://extensions/`
    - Enable "Developer mode"
    - Click "Load unpacked"
-   - Select the `extension/dist` folder
+   - Select the `extension/dist/chrome` folder
+
+   **Firefox:**
+   - Open `about:debugging#/runtime/this-firefox`
+   - Click "Load Temporary Add-on"
+   - Select any file in `extension/dist/firefox` folder
+
+   Or install the packaged `.xpi` file:
+   - Run `npm run package:firefox`
+   - Open `about:addons`
+   - Click the gear icon → "Install Add-on From File"
+   - Select `extension/dist/llm-browser-assistant.xpi`
+
+## Build Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run build` | Build for both Chrome and Firefox |
+| `npm run build:chrome` | Build for Chrome only |
+| `npm run build:firefox` | Build for Firefox only |
+| `npm run dev` | Development mode (Chrome, with watch) |
+| `npm run dev:chrome` | Development mode for Chrome |
+| `npm run dev:firefox` | Development mode for Firefox |
+| `npm run package:firefox` | Build and package as .xpi file |
+| `npm run clean` | Remove all build artifacts |
+
+## Browser Differences
+
+| Feature | Chrome | Firefox |
+|---------|--------|---------|
+| Manifest Version | V3 | V2 |
+| UI Location | Side Panel | Sidebar |
+| Background | Service Worker | Background Script |
+| API Namespace | `chrome.*` | `browser.*` |
+
+The extension uses a custom adapter layer (`src/adapters/browser-api.ts`) to normalize these differences, so the core code is shared between both browsers.
 
 ## Configuration
 
@@ -173,7 +223,12 @@ When enabled:
 
 ```bash
 cd extension
-npm run dev  # Watches for changes and rebuilds
+
+# Chrome development (with hot reload)
+npm run dev:chrome
+
+# Firefox development (with hot reload)
+npm run dev:firefox
 ```
 
 ### Backend Development
@@ -197,6 +252,7 @@ uvicorn app.main:app --reload
 - TypeScript
 - Redux Toolkit
 - Webpack 5
+- Custom browser adapter (no external polyfills)
 
 ### Backend
 - Python 3.11+
