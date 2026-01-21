@@ -30,6 +30,120 @@ A browser extension that provides an AI-powered chat interface with browser cont
 └─────────────────────────────────────────────────────────────────┘
 ```
 
+## Prerequisites
+
+- **Node.js** 18+ and npm
+- **Python** 3.11+
+- **Firefox** or **Chrome** browser
+
+## Quick Start
+
+### 1. Clone and Setup Backend
+
+```bash
+# Navigate to backend directory
+cd backend
+
+# Create Python virtual environment
+python -m venv venv
+
+# Activate virtual environment
+# On macOS/Linux:
+source venv/bin/activate
+# On Windows:
+venv\Scripts\activate
+
+# Install Python dependencies
+pip install -r requirements.txt
+
+# Create environment configuration
+cp .env.example .env
+
+# Edit .env with your settings (see Configuration section below)
+# At minimum, set OPENAI_API_KEY and OPENAI_BASE_URL
+
+# Start the backend server
+uvicorn app.main:app --reload --port 8000
+```
+
+The backend should now be running at `http://localhost:8000`. You can verify by visiting `http://localhost:8000/health`.
+
+### 2. Setup Extension
+
+Open a new terminal:
+
+```bash
+# Navigate to extension directory
+cd extension
+
+# Install Node.js dependencies
+npm install
+
+# Build for Firefox
+npm run build:firefox
+
+# Or build for Chrome
+npm run build:chrome
+
+# Or build for both
+npm run build
+```
+
+### 3. Install Extension
+
+**Firefox (Recommended for testing):**
+
+Option A - Temporary Install:
+1. Open Firefox and navigate to `about:debugging#/runtime/this-firefox`
+2. Click "Load Temporary Add-on..."
+3. Navigate to `extension/dist/firefox/`
+4. Select the `manifest.json` file
+5. The extension sidebar will be available (View → Sidebar → LLM Assistant)
+
+Option B - Install from .xpi file:
+```bash
+# Package as .xpi
+npm run package:firefox
+```
+1. Open Firefox and navigate to `about:addons`
+2. Click the gear icon (⚙️) → "Install Add-on From File..."
+3. Select `extension/dist/llm-browser-assistant.xpi`
+
+**Chrome:**
+1. Open Chrome and navigate to `chrome://extensions/`
+2. Enable "Developer mode" (toggle in top right)
+3. Click "Load unpacked"
+4. Select the `extension/dist/chrome` folder
+5. Click the extension icon to open the side panel
+
+### 4. Configure Backend Environment
+
+Edit `backend/.env`:
+
+```bash
+# Required: Your LLM provider API key
+OPENAI_API_KEY=your-api-key-here
+
+# Required: Base URL for your LLM provider (OpenAI-compatible API)
+OPENAI_BASE_URL=https://api.openai.com/v1
+
+# Optional: Model to use (default: gpt-4)
+OPENAI_MODEL=gpt-4
+
+# Optional: Enable browser actions (default: false)
+BROWSER_ACTIONS_ENABLED=false
+```
+
+### 5. Test the Setup
+
+1. Make sure the backend is running (`uvicorn app.main:app --reload --port 8000`)
+2. Open Firefox/Chrome with the extension installed
+3. Navigate to any webpage
+4. Open the extension sidebar/side panel
+5. Type a message like "What is this page about?" and click Send
+
+---
+
 ## Project Structure
 
 ```
@@ -62,83 +176,6 @@ llm-chrome-extension/
 └── README.md
 ```
 
-## Setup
-
-### Backend
-
-1. Navigate to the backend directory:
-   ```bash
-   cd backend
-   ```
-
-2. Create a virtual environment:
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   ```
-
-3. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. Configure environment variables:
-   ```bash
-   cp .env.example .env
-   # Edit .env with your configuration
-   ```
-
-5. Run the server:
-   ```bash
-   uvicorn app.main:app --reload --port 8000
-   ```
-
-### Extension
-
-1. Navigate to the extension directory:
-   ```bash
-   cd extension
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Build for your target browser:
-   ```bash
-   # Build for both browsers
-   npm run build
-
-   # Build for Chrome only
-   npm run build:chrome
-
-   # Build for Firefox only
-   npm run build:firefox
-
-   # Package Firefox extension as .xpi
-   npm run package:firefox
-   ```
-
-4. Load the extension:
-
-   **Chrome:**
-   - Open `chrome://extensions/`
-   - Enable "Developer mode"
-   - Click "Load unpacked"
-   - Select the `extension/dist/chrome` folder
-
-   **Firefox:**
-   - Open `about:debugging#/runtime/this-firefox`
-   - Click "Load Temporary Add-on"
-   - Select any file in `extension/dist/firefox` folder
-
-   Or install the packaged `.xpi` file:
-   - Run `npm run package:firefox`
-   - Open `about:addons`
-   - Click the gear icon → "Install Add-on From File"
-   - Select `extension/dist/llm-browser-assistant.xpi`
-
 ## Build Scripts
 
 | Command | Description |
@@ -169,7 +206,7 @@ The extension uses a custom adapter layer (`src/adapters/browser-api.ts`) to nor
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `OPENAI_API_KEY` | API key for your LLM provider | Required |
+| `OPENAI_API_KEY` | API key for your LLM provider | **Required** |
 | `OPENAI_BASE_URL` | Base URL for OpenAI-compatible API | `https://api.openai.com/v1` |
 | `OPENAI_MODEL` | Model to use | `gpt-4` |
 | `BROWSER_ACTIONS_ENABLED` | Enable browser action feature | `false` |
@@ -224,6 +261,9 @@ When enabled:
 ```bash
 cd extension
 
+# Install dependencies (first time only)
+npm install
+
 # Chrome development (with hot reload)
 npm run dev:chrome
 
@@ -231,12 +271,36 @@ npm run dev:chrome
 npm run dev:firefox
 ```
 
+After making changes, reload the extension:
+- **Firefox**: Go to `about:debugging#/runtime/this-firefox` and click "Reload"
+- **Chrome**: Go to `chrome://extensions/` and click the reload icon
+
 ### Backend Development
 
 ```bash
 cd backend
-uvicorn app.main:app --reload
+
+# Activate virtual environment
+source venv/bin/activate  # or venv\Scripts\activate on Windows
+
+# Run with auto-reload
+uvicorn app.main:app --reload --port 8000
 ```
+
+## Troubleshooting
+
+### Extension not connecting to backend
+- Verify backend is running: `curl http://localhost:8000/health`
+- Check browser console for CORS errors
+- Ensure the backend URL in `src/background/index.ts` matches your setup
+
+### Firefox sidebar not appearing
+- Go to View → Sidebar → LLM Assistant
+- Or use keyboard shortcut (usually Ctrl+B on Windows/Linux, Cmd+B on macOS)
+
+### Build errors
+- Delete `node_modules` and reinstall: `rm -rf node_modules && npm install`
+- Clear build artifacts: `npm run clean`
 
 ## Security Considerations
 
