@@ -1,0 +1,12 @@
+.env
+.env.local
+.env*
+.venv
+node_modules
+dist
+build
+.DS_Store
+.vscode
+*.log
+*.tmp
+venv
