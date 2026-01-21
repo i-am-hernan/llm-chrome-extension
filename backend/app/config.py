@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     cors_origins: List[str] = ["chrome-extension://*"]
 
     class Config:
-        env_file = ".env"
+        env_file = ".env.local"
         env_file_encoding = "utf-8"
 
 
