@@ -1,0 +1,300 @@
+{
+	"message": "What is the title of this page",
+	"context": {
+		"url": "https://www.adyen.com/",
+		"title": "Engineered for ambition - Adyen",
+		"content": {
+			"text": "The platform to help your business growEnd-to-end payments, data, and financial management in a single solution. Meet the financial technology platform that helps you realize your ambitions faster.Talk to our teamOne platform to accept payments, protect revenue, and control your finances Expand your businessEasily add more payment methods and grow into new markets with local acquiring. Connect online and offlineCreate superior customer experiences using cross-channel insights. Uncover areas for growthGain a deeper understanding of your business with all your global payment data in one place. Manage fraud at scaleProtect your business by detecting and responding to fraud without impacting real transactions.PaymentsGet paid everywhereLet your customers pay wherever and however they prefer. Work with one provider to accept, process, and settle payments.Online payments Accept payments on your website and in-appIn-person payments Enhance your point of sale setup and choose a terminal for any need.Unified Commerce Connect your online and in-store payment data in one system.DataMake smarter decisions with millions of insightsAdyen’s unique data ecosystem reveals opportunities where your business can grow. Coupled with our machine learning technology, we help you protect your business from fraud, provide customer-friendly authentication, and increase approval rates.Finance & operationsTake full control of your fundsOptimize your finances and increase automation with our banking infrastructure. Especially valuable for platforms and marketplaces looking to payout users faster in a preferred currency.Generate your own physical or virtual payment cards to send funds instantly and manage spending.Discover Adyen issuing Solutions built for your business modelAmbition looks different to every business. Learn how Adyen is helping the world’s leading brands realize theirs.Digital businessesOmnichannelPlatforms & marketplacesDigital businessesOptimize conversion by offering seamless payments and authentication. Learn where and how to expand your business next, supported by insights. All while managing risk at scale.Seeing payments as an enabler of growth Omnichannel businessesAccelerate your digital transformation. Connect your online and offline payment data in one system. Deliver more flexible buying journeys and build a deeper understanding of your customers’ behaviour.Using payment technology to improve customer experience Platforms & marketplacesIncrease revenue and reduce churn by offering your users an elevated experience. Provide integrated payments and scale globally with one payments system.How Lightspeed takes control with integrated payments Get started with paymentsTalk to our team",
+			"forms": [],
+			"links": [
+				{
+					"text": "Pricing",
+					"href": "https://www.adyen.com/pricing"
+				},
+				{
+					"text": "Log in",
+					"href": "https://ca-live.adyen.com/ca/ca/overview/default.shtml"
+				},
+				{
+					"text": "Contact us",
+					"href": "https://www.adyen.com/contact/sales"
+				},
+				{
+					"text": "Explore our latest product updates",
+					"href": "https://www.adyen.com/campaigns/2025/the-spotlight-h2-enterprise"
+				},
+				{
+					"text": "payment methods",
+					"href": "https://www.adyen.com/payment-methods"
+				},
+				{
+					"text": "accept, process, and settle payments",
+					"href": "https://www.adyen.com/accept-payments"
+				},
+				{
+					"text": "Online payments",
+					"href": "https://www.adyen.com/online-payments"
+				},
+				{
+					"text": "In-person payments",
+					"href": "https://www.adyen.com/pos-payments"
+				},
+				{
+					"text": "Unified Commerce",
+					"href": "https://www.adyen.com/unified-commerce"
+				},
+				{
+					"text": "protect your business from fraud",
+					"href": "https://www.adyen.com/uplift/protect"
+				},
+				{
+					"text": "customer-friendly authentication",
+					"href": "https://www.adyen.com/uplift/authenticate"
+				},
+				{
+					"text": "increase approval rates",
+					"href": "https://www.adyen.com/uplift/optimize"
+				},
+				{
+					"text": "Discover Adyen issuing",
+					"href": "https://www.adyen.com/issuing"
+				},
+				{
+					"text": "Seeing payments as an enabler of growth",
+					"href": "https://www.adyen.com/knowledge-hub/5-insights-from-andy-wiggan-head-of-payments-spotify"
+				},
+				{
+					"text": "Using payment technology to improve customer experience",
+					"href": "https://www.adyen.com/knowledge-hub/joe-and-the-juice-using-payment-technology-to-improve-customer-experience"
+				},
+				{
+					"text": "How Lightspeed takes control with integrated payments",
+					"href": "https://www.adyen.com/knowledge-hub/lightspeed-case-study"
+				},
+				{
+					"text": "Press & media",
+					"href": "https://www.adyen.com/press-and-media"
+				},
+				{
+					"text": "Careers",
+					"href": "https://careers.adyen.com/"
+				},
+				{
+					"text": "Investor Relations",
+					"href": "https://investors.adyen.com/"
+				},
+				{
+					"text": "Partner with us",
+					"href": "https://www.adyen.com/partners"
+				},
+				{
+					"text": "Contact",
+					"href": "https://www.adyen.com/contact"
+				},
+				{
+					"text": "Documentation",
+					"href": "https://docs.adyen.com/"
+				},
+				{
+					"text": "Academy",
+					"href": "https://help.adyen.com/academy"
+				},
+				{
+					"text": "Knowledge Hub",
+					"href": "https://www.adyen.com/knowledge-hub"
+				},
+				{
+					"text": "Newsletter",
+					"href": "https://www.adyen.com/newsletter"
+				},
+				{
+					"text": "Infrastructure",
+					"href": "https://www.adyen.com/infrastructure"
+				},
+				{
+					"text": "Licenses",
+					"href": "https://www.adyen.com/licenses"
+				},
+				{
+					"text": "Legal",
+					"href": "https://www.adyen.com/legal"
+				},
+				{
+					"text": "Terms & Conditions",
+					"href": "https://www.adyen.com/legal/adyen-terms-and-conditions"
+				},
+				{
+					"text": "Responsible disclosure policy",
+					"href": "https://www.adyen.com/policies-and-disclaimer/responsible-disclosure"
+				},
+				{
+					"text": "Service Status",
+					"href": "https://status.adyen.com/"
+				},
+				{
+					"text": ".st0{fill: currentColor;}",
+					"href": "https://www.facebook.com/AdyenPayments/"
+				},
+				{
+					"text": ".st0{fill: currentColor;}",
+					"href": "https://twitter.com/Adyen"
+				},
+				{
+					"text": "Privacy",
+					"href": "https://www.adyen.com/privacy-policy"
+				},
+				{
+					"text": "Cookies",
+					"href": "https://www.adyen.com/policies-and-disclaimer/cookie-policy"
+				},
+				{
+					"text": "Disclaimer",
+					"href": "https://www.adyen.com/policies-and-disclaimer/disclaimer"
+				}
+			],
+			"buttons": [
+				{
+					"text": "Products",
+					"selector": "div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > header:nth-child(1) > section:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > nav:nth-child(1) > ul:nth-child(1) > li:nth-child(1) > div:nth-child(1) > button:nth-child(1)",
+					"type": "button"
+				},
+				{
+					"text": "Businesses we serve",
+					"selector": "div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > header:nth-child(1) > section:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > nav:nth-child(1) > ul:nth-child(1) > li:nth-child(2) > div:nth-child(1) > button:nth-child(1)",
+					"type": "button"
+				},
+				{
+					"text": "About",
+					"selector": "div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > header:nth-child(1) > section:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > nav:nth-child(1) > ul:nth-child(1) > li:nth-child(3) > div:nth-child(1) > button:nth-child(1)",
+					"type": "button"
+				},
+				{
+					"text": "Resources",
+					"selector": "div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > header:nth-child(1) > section:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > nav:nth-child(1) > ul:nth-child(1) > li:nth-child(4) > div:nth-child(1) > button:nth-child(1)",
+					"type": "button"
+				},
+				{
+					"text": "undefined undefined",
+					"selector": "div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > header:nth-child(1) > section:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > button:nth-child(1)",
+					"type": "button"
+				},
+				{
+					"text": "Products",
+					"selector": "div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > header:nth-child(1) > section:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(1) > li:nth-child(1) > button:nth-child(1)",
+					"type": "button"
+				},
+				{
+					"text": "Businesses we serve",
+					"selector": "div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > header:nth-child(1) > section:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(1) > li:nth-child(2) > button:nth-child(1)",
+					"type": "button"
+				},
+				{
+					"text": "About",
+					"selector": "div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > header:nth-child(1) > section:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(1) > li:nth-child(3) > button:nth-child(1)",
+					"type": "button"
+				},
+				{
+					"text": "Resources",
+					"selector": "div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > header:nth-child(1) > section:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(1) > li:nth-child(4) > button:nth-child(1)",
+					"type": "button"
+				},
+				{
+					"text": "undefined undefined",
+					"selector": "div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > header:nth-child(1) > section:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > div:nth-child(3) > button:nth-child(1)",
+					"type": "button"
+				},
+				{
+					"text": "Products",
+					"selector": "div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > header:nth-child(1) > section:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > div:nth-child(3) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(1) > li:nth-child(1) > button:nth-child(1)",
+					"type": "button"
+				},
+				{
+					"text": "Businesses we serve",
+					"selector": "div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > header:nth-child(1) > section:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > div:nth-child(3) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(1) > li:nth-child(2) > button:nth-child(1)",
+					"type": "button"
+				},
+				{
+					"text": "About",
+					"selector": "div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > header:nth-child(1) > section:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > div:nth-child(3) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(1) > li:nth-child(3) > button:nth-child(1)",
+					"type": "button"
+				},
+				{
+					"text": "Resources",
+					"selector": "div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > header:nth-child(1) > section:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > div:nth-child(3) > div:nth-child(2) > nav:nth-child(1) > ul:nth-child(1) > li:nth-child(4) > button:nth-child(1)",
+					"type": "button"
+				},
+				{
+					"text": "Digital businesses",
+					"selector": "#tab-digital-businesses",
+					"type": "button"
+				},
+				{
+					"text": "Omnichannel",
+					"selector": "#tab-omnichannel",
+					"type": "button"
+				},
+				{
+					"text": "Platforms & marketplaces",
+					"selector": "#tab-platforms-marketplaces",
+					"type": "button"
+				},
+				{
+					"text": "Close preference center",
+					"selector": "#close-pc-btn-handler",
+					"type": "submit"
+				},
+				{
+					"text": "Allow All",
+					"selector": "#accept-recommended-btn-handler",
+					"type": "submit"
+				},
+				{
+					"text": "Back Button",
+					"selector": ".ot-link-btn.back-btn-handler",
+					"type": "submit"
+				},
+				{
+					"text": "Filter Icon",
+					"selector": "#filter-btn-handler",
+					"type": "submit"
+				},
+				{
+					"text": "Clear",
+					"selector": "#clear-filters-handler",
+					"type": "submit"
+				},
+				{
+					"text": "Apply",
+					"selector": "#filter-apply-handler",
+					"type": "submit"
+				},
+				{
+					"text": "Cancel",
+					"selector": "#filter-cancel-handler",
+					"type": "submit"
+				},
+				{
+					"text": "Reject All",
+					"selector": ".ot-pc-refuse-all-handler",
+					"type": "submit"
+				},
+				{
+					"text": "Confirm My Choices",
+					"selector": ".save-preference-btn-handler.onetrust-close-btn-handler",
+					"type": "submit"
+				}
+			]
+		},
+		"timestamp": 1769120327310
+	},
+	"conversation_history": [
+		{
+			"role": "user",
+			"content": "what is the title of this page"
+		},
+		{
+			"role": "assistant",
+			"content": "The title of this page is 'Build your integration | Adyen Docs'."
+		}
+	]
+}
