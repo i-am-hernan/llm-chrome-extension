@@ -28,6 +28,23 @@ class Settings(BaseSettings):
     def cors_origins(self) -> list[str]:
         return ["chrome-extension://*", "moz-extension://*"]
 
+    @property
+    def allowed_domains(self) -> list[str]:
+        """
+        List of domains where the extension is allowed to operate.
+        Supports exact matches and wildcard subdomains (*.example.com).
+        """
+        return [
+            # Development
+            "localhost",
+            "127.0.0.1",
+            "*.adyen.com",
+
+            # Add your approved domains here:
+            # "example.com",
+            # "*.example.com",  # Matches all subdomains
+        ]
+
     class Config:
         env_file = ".env.local"
         env_file_encoding = "utf-8"

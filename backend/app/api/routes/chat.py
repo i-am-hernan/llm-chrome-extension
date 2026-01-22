@@ -1,6 +1,7 @@
 from fastapi import APIRouter, HTTPException
 from app.models import ChatRequest, ChatResponse
 from app.services.chat import chat_service
+from app.utils import is_domain_allowed
 
 router = APIRouter()
 
@@ -14,11 +15,18 @@ async def chat(request: ChatRequest) -> ChatResponse:
     and returns a response that may include an action plan if browser actions
     are enabled.
     """
+    # Validate that the request is from an allowed domain
+    if not is_domain_allowed(request.context.url):
+        raise HTTPException(
+            status_code=403,
+            detail="Domain not allowed",
+        )
+
     try:
         response = chat_service.chat(request)
         return response
     except Exception as e:
         raise HTTPException(
             status_code=500,
-            detail=f"Failed to process chat request: {str(e)}",
+            detail="Failed to process chat request",
         )
