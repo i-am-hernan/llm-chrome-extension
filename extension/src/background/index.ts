@@ -1,3 +1,24 @@
+// Manually define the chrome namespaces used in this file
+declare namespace chrome.runtime {
+  export interface MessageSender {
+    id?: string;
+    url?: string;
+    tab?: chrome.tabs.Tab;
+    frameId?: number;
+  }
+}
+
+declare namespace chrome.tabs {
+  export interface Tab {
+    id?: number;
+    index: number;
+    windowId: number;
+    highlighted: boolean;
+    active: boolean;
+    [key: string]: any;
+  }
+}
+
 import { browserAPI } from '../adapters';
 import {
   ChromeMessage,

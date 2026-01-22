@@ -8,12 +8,23 @@
  * Chrome uses `chrome.*` (callback-based, but also supports promises in MV3)
  */
 
-// Extend globalThis to include browser types
-declare const browser: typeof chrome | undefined;
+// 1. Manually declare the chrome global and common namespaces
+declare namespace chrome.runtime {
+  export interface MessageSender { [key: string]: any }
+}
+declare namespace chrome.tabs {
+  export interface Tab { [key: string]: any }
+  export interface QueryInfo { [key: string]: any }
+  export interface TabActiveInfo { [key: string]: any }
+  export interface TabChangeInfo { [key: string]: any }
+}
 
-// Detect which browser API is available
+declare const chrome: any;
+declare const browser: any;
+
+// 2. Detect which browser API is available
 const isFirefox = typeof browser !== 'undefined';
-const api = isFirefox ? browser! : chrome;
+const api = isFirefox ? browser : chrome;
 
 /**
  * Promisify a Chrome callback-based API call
