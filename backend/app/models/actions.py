@@ -1,4 +1,5 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
+from pydantic.alias_generators import to_camel
 from typing import List, Optional
 from enum import Enum
 
@@ -11,7 +12,15 @@ class ActionType(str, Enum):
     EXTRACT = "extract"
 
 
-class BrowserAction(BaseModel):
+class CamelCaseModel(BaseModel):
+    model_config = ConfigDict(
+        alias_generator=to_camel,
+        populate_by_name=True,
+        serialize_by_alias=True,
+    )
+
+
+class BrowserAction(CamelCaseModel):
     id: str
     type: ActionType
     selector: str
@@ -20,7 +29,7 @@ class BrowserAction(BaseModel):
     confidence: float
 
 
-class ActionPlan(BaseModel):
+class ActionPlan(CamelCaseModel):
     actions: List[BrowserAction]
     reasoning: str
     risks: List[str]
