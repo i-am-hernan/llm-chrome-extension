@@ -10,3 +10,5 @@ build
 *.log
 *.tmp
 venv
+__pycache__
+package-lock.json
