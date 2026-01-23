@@ -15,6 +15,7 @@ class ChatService:
     """Service for handling chat interactions with the LLM."""
 
     def __init__(self):
+        print('base url', settings.openai_base_url)
         self.client = OpenAI(
             api_key=settings.openai_api_key,
             base_url=settings.openai_base_url,
@@ -33,13 +34,12 @@ class ChatService:
             context=formatted_context,
             conversation_history=request.conversation_history,
         )
-
         # Call the LLM
         response = self.client.chat.completions.create(
             model=settings.openai_model,
             messages=messages,
             temperature=0.7,
-            max_tokens=2048,
+            max_tokens=5000,
         )
 
         # Extract the response content

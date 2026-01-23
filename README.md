@@ -76,7 +76,6 @@ llm-chrome-extension/
    python -m venv venv
    source venv/bin/activate  # On Windows: venv\Scripts\activate
    ```
-
 3. Install dependencies:
    ```bash
    pip install -r requirements.txt
@@ -84,8 +83,8 @@ llm-chrome-extension/
 
 4. Configure environment variables:
    ```bash
-   cp .env.example .env
-   # Edit .env with your configuration
+   cp .env.example .env.local
+   # Edit .env.local with your configuration
    ```
 
 5. Run the server:
