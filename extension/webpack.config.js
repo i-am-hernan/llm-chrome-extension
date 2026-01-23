@@ -48,9 +48,8 @@ module.exports = (env, argv) => {
             to: 'manifest.json',
           },
           {
-            from: 'public/icons',
-            to: 'icons',
-            noErrorOnMissing: true,
+            from: 'public/*.png',
+            to: '[name][ext]',
           },
         ],
       }),
