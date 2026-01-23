@@ -26,7 +26,8 @@ async def chat(request: ChatRequest) -> ChatResponse:
         response = chat_service.chat(request)
         return response
     except Exception as e:
+        print(f"Chat error: {e}")  # Log to console
         raise HTTPException(
             status_code=500,
-            detail="Failed to process chat request",
+            detail=f"Failed to process chat request: {str(e)}",
         )

@@ -39,7 +39,7 @@ class ChatService:
             model=settings.openai_model,
             messages=messages,
             temperature=0.7,
-            max_tokens=5000,
+            max_tokens=2000,
         )
 
         # Extract the response content
